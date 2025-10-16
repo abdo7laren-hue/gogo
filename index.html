@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>رسالة إلى هاجر محمد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: url('https://images.pexels.com/photos/1031236/pexels-photo-1031236.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(2px);
+      background: rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      color: #ffd1dc;
+    }
+    .poem {
+      font-size: 1.8rem;
+      line-height: 2.2;
+      max-width: 800px;
+      margin: 2rem auto;
+      font-family: 'Amiri', serif;
+    }
+    .highlight {
+      color: #ffb6c1;
+      font-weight: bold;
+      font-size: 2rem;
+      margin-top: 1.5rem;
+    }
+    .btn {
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.4rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 2rem;
+      font-weight: bold;
+      color: #5a2a27;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    /* نجوم متحركة */
+    #stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration, 3s) infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+    /* قلوب متساقطة */
+    .heart {
+      position: fixed;
+      font-size: 2rem;
+      color: #ff6b81;
+      animation: fall 5s linear infinite;
+      z-index: -1;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+    /* صورة الزفاف */
+    .wedding-img {
+      width: 80%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin: 2rem 0;
+    }
+    /* زر تشغيل الأغنية */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #ff6b81;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      z-index: 1000;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نجوم وقلوب -->
+  <div id="stars"></div>
+  <div id="hearts"></div>
+
+  <!-- زر تشغيل الأغنية -->
+  <button class="music-btn" onclick="playMusic()">▶️ شغل الأغنية</button>
+
+  <!-- الصفحة 1 -->
+  <section id="page1">
+    <h1>رسالة إلى هاجر محمد</h1>
+    <p style="font-size: 1.5rem; margin-bottom: 2rem;">حبيبيتي... هذي الرسالة من قلبي، لكل لحظة بتفكر فيها.</p>
+    <button class="btn" onclick="startExperience()">ابدأ الرسالة ❤️</button>
+  </section>
+
+  <!-- الصفحة 2 -->
+  <section id="page2" style="display:none;">
+    <div class="poem">
+      عَيْنَاكِ سِرُّ جَمَالِ الدَّهْرِ إِنْ نَظَرَتْ<br>
+      أَضَاءَ لَيْلُ الدُّجَى مِثْلَ البُدُورِ سَنَا
+    </div>
+    <div class="poem">
+      كَأَنَّ فِي طَرْفِهَا سِحْرًا يُذِيبُ جَمَدًا<br>
+      وَيَسْكُبُ الوُدَّ فِي قَلْبِ المُحِبِّ دُجَى
+    </div>
+    <div class="highlight">أحاول أن أظهر حُبّي</div>
+    <button class="btn" onclick="nextPage(2)">بحبك يا جوجو</button>
+  </section>
+
+  <!-- الصفحة 3 -->
+  <section id="page3" style="display:none;">
+    <div class="poem">
+      أُحِبُّكِ حُبًّا لَوْ تَرَيْنَ مَدَاهُ<br>
+      لَذُبْتِ شَوْقًا كَالسَّحَابِ المُنْهَمِرْ
+    </div>
+    <div class="poem">
+      وَلَوْ نَطَقَ القَلْبُ المُحِبُّ بِسِرِّهِ<br>
+      لَرَنَّتْ بِاسْمِكِ أَنْغَامُ البُدُورِ وَسَرْ
+    </div>
+    <button class="btn" onclick="nextPage(3)">بحبك يا جوجو</button>
+  </section>
+
+  <!-- الصفحة 4 -->
+  <section id="page4" style="display:none;">
+    <div class="poem">
+      ياجوجو... ما بعدينش تقولي "مش عارفة"<br>
+      قلبي بيتكلم، والعين بتاعتي بتنطق
+    </div>
+    <div class="poem">
+      بحبك صراحة... من غير خوف ولا خجل<br>
+      زي ما الورد بيتفتح، وزي ما النجمة بتنظر
+    </div>
+    <div class="poem">
+      لو قلتِ "مش حابة" — بقولك "أنا هنا"<br>
+      ولو قلتِ "بحبك" — بقولك "إنتِ حياتي"
+    </div>
+    <div class="highlight">أنا بحبك، وأنا بحبك، وأنا بحبك...  
+    لأنك أنتِ، ولأنك أنتِ، ولأنك أنتِ ❤️</div>
+    <button class="btn" onclick="nextPage(4)">بحبك يا جوجو</button>
+  </section>
+
+  <!-- الصفحة 5 (صورة زفاف) -->
+  <section id="page5" style="display:none;">
+    <img src="https://images.pexels.com/photos/1031236/pexels-photo-1031236.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="صورة زفاف" class="wedding-img">
+    <h1 style="margin-top: 2rem; color: #ffd1dc;">هذا احنا إن شاء الله 💍</h1>
+    <p style="font-size: 1.5rem; margin-top: 1rem; color: #ffb6c1;">أنتِ نصفي الثاني، وأنا بانتظرك في يومنا الجميل.</p>
+    <button class="btn" onclick="nextPage(5)">بحبك يا جوجو</button>
+  </section>
+
+  <!-- الصفحة 6 (الختام) -->
+  <section id="page6" style="display:none;">
+    <div class="poem">
+      خلّي كل يوم معاكي، جنة في الدنيا<br>
+      وكل لحظة بتفكري فيها، بتسعد قلبي
+    </div>
+    <div class="poem">
+      ما فيش حاجة أحلى منك، وما فيش حاجة أعز منك<br>
+      أنتِ حبي، وأنتِ عمري، وأنتِ مستقبلي
+    </div>
+    <div class="highlight">بحبك يا هاجر... من القلب، للقلب ❤️</div>
+    <button class="btn" onclick="restart()">ابدأ من جديد؟</button>
+  </section>
+
+  <!-- SoundCloud Audio (مخفية) -->
+  <iframe id="scAudio" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/123456789&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true" 
+          allow="autoplay; encrypted-media" 
+          style="display:none; width: 0; height: 0;"></iframe>
+
+  <script>
+    // إنشاء نجوم
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.setProperty('--duration', (Math.random() * 5 + 2) + 's');
+      starsContainer.appendChild(star);
+    }
+
+    // إنشاء قلوب متساقطة
+    const heartsContainer = document.getElementById('hearts');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 800);
+
+    // تشغيل الأغنية (SoundCloud)
+    function playMusic() {
+      const iframe = document.getElementById('scAudio');
+      iframe.style.display = 'block';
+      iframe.contentWindow.postMessage('{"method":"play"}', '*');
+    }
+
+    function startExperience() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    function nextPage(current) {
+      document.getElementById('page' + current).style.display = 'none';
+      const next = current + 1;
+      if (document.getElementById('page' + next)) {
+        document.getElementById('page' + next).style.display = 'flex';
+        window.scrollTo(0, 0); // يبدأ من الأعلى
+      } else {
+        alert('كل الحب ده لكِ يا هاجر ❤️');
+      }
+    }
+
+    function restart() {
+      document.getElementById('page6').style.display = 'none';
+      document.getElementById('page1').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
